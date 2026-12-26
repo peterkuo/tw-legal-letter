@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f5f3ec">
+  <meta name="description" content="Taiwan Post 20x10 standard certified legal letter (存證信函) grid formatter with sender/recipient/copy headers and print-ready A4 triplicate output. 100% local.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Taiwan Legal Letter (20x10) · 郵局存證信函格線">
+  <meta property="og:description" content="Format Taiwan Post standard 20x10 certified legal letters (存證信函) locally with A4 triplicate print output. Zero upload.">
+  <title>Taiwan Legal Letter (20x10)</title>
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./grid.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <main>
+    <header>
+      <div class="brand-wrap">
+        <strong id="appTitle" data-text="appTitle">Taiwan Legal Letter</strong>
+        <span class="ver-meta" dir="ltr"><small id="version"></small><small class="beta-tag"> · Beta</small><small class="byline"> by TaiOne</small></span>
+      </div>
+      <div class="header-controls">
+        <select id="language" aria-label="Language"></select>
+        <button id="help" type="button" aria-label="Help" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <div class="top-strip">
+      <p id="regionBanner" class="region-banner" data-text="regionTag">Taiwan Post 20×10 Certified Legal Letter (存證信函)</p>
+      <div class="stats-bar" aria-live="polite">
+        <span class="stat-pill"><span data-text="statsChars">Chars</span> <strong id="statChars" dir="ltr">0</strong></span>
+        <span class="stat-pill"><span data-text="statsPages">Pages</span> <strong id="statPages" dir="ltr">1</strong></span>
+        <span class="stat-pill"><span data-text="statsCopies">Copies</span> <strong id="statCopies" dir="ltr">3</strong></span>
+        <span class="stat-pill"><span data-text="statsFee">Est. Cert. Fee</span> <strong id="statFee" dir="ltr">NT$ 50</strong></span>
+      </div>
+    </div>
+
+    <div id="mobileTabs" class="mobile-tabs" role="tablist">
+      <button id="tabEdit" type="button" role="tab" aria-selected="true" data-text="tabEdit">Compose</button>
+      <button id="tabPreview" type="button" role="tab" aria-selected="false" data-text="tabPreview">Grid Preview</button>
+    </div>
+
+    <div class="workspace" data-mobile-view="edit">
+      <section id="editorPane" class="pane editor-pane" aria-labelledby="partiesHeading">
+        <div class="card">
+          <h2 id="partiesHeading" data-text="partiesTitle">Sender &amp; Recipients</h2>
+
+          <div class="party-block">
+            <label class="block-label" for="senderName" data-text="senderLabel">Sender</label>
+            <div class="party-row">
+              <input id="senderName" type="text" autocomplete="off" data-ph="namePlaceholder" placeholder="Full Name / Company">
+              <input id="senderAddress" type="text" autocomplete="off" data-ph="addrPlaceholder" placeholder="Postal Code &amp; Full Address (Taiwan)">
+            </div>
+          </div>
+
+          <div class="party-block">
+            <div class="block-head">
+              <span class="block-label" data-text="recipientLabel">Recipient</span>
+              <button id="addRecipient" type="button" class="mini-btn" data-text="addRecipient">+ Add Recipient</button>
+            </div>
+            <div id="recipientsList" class="party-list"></div>
+          </div>
+
+          <div class="party-block">
+            <div class="block-head">
+              <span class="block-label" data-text="copyLabel">Copy Recipient</span>
+              <button id="addCopy" type="button" class="mini-btn" data-text="addCopy">+ Add Copy (CC)</button>
+            </div>
+            <div id="copiesList" class="party-list"></div>
+          </div>
+
+          <div class="party-block date-block">
+            <span class="block-label" data-text="rocDateLabel">Letter Date (ROC Year)</span>
+            <div class="date-row">
+              <span data-text="rocPrefix">ROC</span>
+              <input id="rocYear" type="number" inputmode="numeric" min="1" max="999" aria-label="ROC Year">
+              <span data-text="rocYearUnit">Yr</span>
+              <input id="rocMonth" type="number" inputmode="numeric" min="1" max="12" aria-label="Month">
+              <span data-text="rocMonthUnit">Mo</span>
+              <input id="rocDay" type="number" inputmode="numeric" min="1" max="31" aria-label="Day">
+              <span data-text="rocDayUnit">Day</span>
+              <button id="fillToday" type="button" class="mini-btn" data-text="fillToday">Today</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card body-card">
+          <div class="block-head">
+            <label class="block-label" for="letterBody" data-text="bodyTitle">Letter Body (20 × 10 = 200 chars / page)</label>
+          </div>
+          <div class="editor-tools">
+            <button id="insertIndent" type="button" class="mini-btn" data-text="insertIndent">Indent 2</button>
+            <button id="loadSample" type="button" class="mini-btn" data-text="loadSample">Load Sample</button>
+            <button id="clearDraft" type="button" class="mini-btn danger-ghost" data-text="clearDraft">Clear</button>
+          </div>
+          <textarea id="letterBody" rows="9" data-ph="bodyPlaceholder" placeholder="Write your certified legal letter here..."></textarea>
+          <p class="privacy-note" data-text="privacyNote">100% local in your browser — nothing is uploaded or stored on any server.</p>
+        </div>
+      </section>
+
+      <section id="previewPane" class="pane preview-pane" aria-label="20x10 Grid Preview">
+        <div class="preview-bar">
+          <div class="pager">
+            <button id="prevPage" type="button" aria-label="Previous page">‹</button>
+            <span id="pageIndicator" dir="ltr">1 / 1</span>
+            <button id="nextPage" type="button" aria-label="Next page">›</button>
+          </div>
+        </div>
+        <div id="sheetPreview" class="sheet-frame" data-grid-style="red"></div>
+        <p id="disclaimerResult" class="disclaimer-box" data-text="disclaimer"></p>
+      </section>
+    </div>
+
+    <div class="action-bar">
+      <button id="printAll" type="button" class="primary-cta">Print A4 (3 Copies)</button>
+      <button id="printSingle" type="button" data-text="printSingle">Print 1 Draft</button>
+      <button id="copyText" type="button" data-text="copyText">Copy Text</button>
+      <button id="shareSummary" type="button" data-text="shareSummary">Share</button>
+    </div>
+
+    <div id="errorBanner" class="error-banner" hidden role="alert">
+      <span data-text="toastRecovery">An unexpected display error occurred. Your text is safe locally.</span>
+      <button id="resetAppView" type="button" class="mini-btn" data-text="toastResetApp">Reset View</button>
+    </div>
+  </main>
+
+  <div id="printArea" class="print-area" aria-hidden="true"></div>
+
+  <dialog aria-labelledby="guide">
+    <form method="dialog">
+      <h2 id="guide" data-text="help">Help</h2>
+      <button id="close" aria-label="Close">×</button>
+    </form>
+
+    <section class="prefs-section">
+      <h3 data-text="prefsTitle">Formatting Preferences</h3>
+      <label class="pref-toggle">
+        <input id="optFullWidth" type="checkbox" checked>
+        <span data-text="optFullWidth">Auto-convert half-width punctuation &amp; numbers to full-width</span>
+      </label>
+      <label class="pref-toggle">
+        <input id="optRedGrid" type="checkbox" checked>
+        <span data-text="optRedGrid">Use traditional red grid lines</span>
+      </label>
+    </section>
+
+    <section class="guide-section">
+      <h3 data-text="guideTitle">How to Use</h3>
+      <p data-guide="guideGrid"></p>
+      <p data-guide="guidePrint"></p>
+      <p data-guide="guideDisclaimer"></p>
+      <p data-guide="guidePrivacy"></p>
+    </section>
+
+    <!-- web:install -->
+    <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
+    <p data-text="browserUpdates"></p>
+    <span id="updateStatus" role="status"></span>
+    <a id="offline" href="./offline.html" download="tw-legal-letter.html">
+      <span data-text="download">Download offline HTML</span> <small dir="ltr">Ctrl+S · ⌘S</small>
+    </a>
+    <p data-text="downloadHelp"></p>
+    <details id="versions">
+      <summary data-text="pastTitle">Version history</summary>
+      <div class="current-version"><span data-text="pastCurrent">Current version</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
+      <p data-text="pastHint"></p>
+      <p id="versionNotice" role="status" hidden></p>
+      <ul id="pastVersions"></ul>
+      <button id="allVersions" type="button" data-text="pastAll" hidden>Show all versions</button>
+    </details>
+    <h3>iPhone / iPad</h3>
+    <p data-text="installApple"></p>
+    <h3>Android</h3>
+    <p data-text="installAndroid"></p>
+    <!-- /web:install -->
+    <footer>
+      <p data-text="author"></p>
+      <div class="footer-links">
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=tw-legal-letter&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
+        <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
+      </div>
+    </footer>
+  </dialog>
+
+  <div id="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastMessage"></span>
+    <button id="toastAction" type="button" hidden></button>
+  </div>
+</body>
+</html>

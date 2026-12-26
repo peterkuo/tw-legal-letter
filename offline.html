@@ -1,0 +1,2124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f5f3ec">
+  <meta name="description" content="Taiwan Post 20x10 standard certified legal letter (存證信函) grid formatter with sender/recipient/copy headers and print-ready A4 triplicate output. 100% local.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Taiwan Legal Letter (20x10) · 郵局存證信函格線">
+  <meta property="og:description" content="Format Taiwan Post standard 20x10 certified legal letters (存證信函) locally with A4 triplicate print output. Zero upload.">
+  <title>Taiwan Legal Letter (20x10)</title>
+  <meta name="robots" content="noindex">
+  <style>
+:root {
+  --bg: #f5f3ec;
+  --surface: #fffef9;
+  --ink: #2c382f;
+  --muted: #5d6960;
+  --accent: #345747;
+  --accent-ink: #ffffff;
+  --line: #d9d6ca;
+  --btn-bg: #e5e5dc;
+  --danger: #9e3b2e;
+  --grid-red: #b54b3a;
+  --grid-black: #3a3f3b;
+  --radius: 12px;
+  --tap-min: 44px;
+  --top-gap: 40px;
+  font: 100%/1.5 system-ui, -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+@supports (height: 1svh) {
+  :root { --top-gap: clamp(40px, 6svh, 72px); }
+}
+
+@media (max-height: 500px) {
+  :root { --top-gap: 28px; }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: calc(env(safe-area-inset-top, 0px) + var(--top-gap)) max(14px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+}
+
+main {
+  width: min(100%, 76rem);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.brand-wrap {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+.brand-wrap strong {
+  font-size: 1.12rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+}
+
+.ver-meta {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.beta-badge {
+  font-weight: 600;
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+button, select, #offline {
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  font: inherit;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--btn-bg);
+  color: var(--ink);
+  padding: 8px 12px;
+  cursor: pointer;
+  touch-action: manipulation;
+  text-decoration: none;
+}
+
+button:active { filter: brightness(0.9); }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+:focus-visible { outline: 3px solid #246454; outline-offset: 2px; }
+
+#language {
+  min-width: max(7.4rem, 112px);
+  max-width: none;
+  white-space: nowrap;
+  font-size: 0.95rem;
+}
+
+#help {
+  font-weight: 700;
+  padding-inline: 14px;
+}
+
+.top-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+}
+
+.region-banner {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.stats-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  font-size: 0.88rem;
+}
+
+.stat-pill {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  color: var(--muted);
+}
+
+.stat-pill strong {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.mobile-tabs {
+  display: none;
+  gap: 8px;
+}
+
+.mobile-tabs button {
+  flex: 1;
+  font-weight: 600;
+  background: var(--btn-bg);
+}
+
+.mobile-tabs button[aria-selected="true"] {
+  background: var(--ink);
+  color: var(--surface);
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.pane {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.card h2 {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+.party-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.block-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.block-label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.party-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.party-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr) auto;
+  gap: 6px;
+  align-items: center;
+}
+
+.party-row input[type="text"],
+.date-row input[type="number"],
+textarea {
+  width: 100%;
+  min-width: 0;
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--ink);
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 9px 10px;
+}
+
+.party-row input[type="text"]:first-child:nth-last-child(2) {
+  grid-column: 1 / 2;
+}
+
+.party-row input[type="text"]:nth-child(2):last-child {
+  grid-column: 2 / 4;
+}
+
+.date-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.92rem;
+}
+
+.date-row input[type="number"] {
+  width: 4.3rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  padding: 8px 6px;
+}
+
+.mini-btn {
+  min-height: var(--tap-min);
+  padding: 6px 12px;
+  font-size: 0.88rem;
+  border-radius: 10px;
+  white-space: nowrap;
+}
+
+.danger-ghost {
+  color: var(--danger);
+  background: #f3e8e5;
+}
+
+.editor-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 185px;
+  line-height: 1.65;
+}
+
+.privacy-note {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.preview-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#pageIndicator {
+  min-width: 7.5rem;
+  text-align: center;
+  font-size: 0.92rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.sheet-frame {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: clamp(10px, 2vw, 18px);
+  overflow-x: auto;
+}
+
+.sheet {
+  --grid-stroke: var(--grid-red);
+  width: 100%;
+  color: #1c1f1d;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sheet-frame[data-grid-style="black"] .sheet {
+  --grid-stroke: var(--grid-black);
+}
+
+.sheet-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+  border-bottom: 2px solid var(--grid-stroke);
+  padding-bottom: 4px;
+}
+
+.sheet-title {
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  color: var(--grid-stroke);
+}
+
+.sheet-copy-badge {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink);
+  border: 1px solid var(--grid-stroke);
+  padding: 1px 8px;
+  border-radius: 6px;
+}
+
+.sheet-page-num {
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.party-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.78rem;
+  table-layout: fixed;
+}
+
+.party-table th,
+.party-table td {
+  border: 1px solid var(--grid-stroke);
+  padding: 3px 6px;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.party-table th {
+  width: 5.5rem;
+  color: var(--grid-stroke);
+  font-weight: 600;
+  background: #faf7f0;
+  text-align: center;
+}
+
+.grid-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.grid-table th,
+.grid-table td {
+  border: 1px solid var(--grid-stroke);
+  text-align: center;
+  vertical-align: middle;
+  padding: 0;
+  font-variant-numeric: normal;
+}
+
+.grid-table thead th {
+  font-size: clamp(0.54rem, 1.3vw, 0.72rem);
+  font-weight: 600;
+  color: var(--grid-stroke);
+  height: 1.35rem;
+  background: #faf7f0;
+}
+
+.grid-table tbody th {
+  width: 1.4rem;
+  font-size: clamp(0.6rem, 1.3vw, 0.76rem);
+  font-weight: 600;
+  color: var(--grid-stroke);
+  background: #faf7f0;
+}
+
+.grid-table tbody td {
+  aspect-ratio: 1 / 1.12;
+  height: clamp(1.35rem, 3.2vw, 2.05rem);
+  font-size: clamp(0.72rem, 1.7vw, 1rem);
+  line-height: 1;
+  color: #111111;
+  font-family: "PMingLiU", "MingLiU", "Noto Serif TC", "BiauKai", serif;
+}
+
+.sheet-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.76rem;
+  color: #2f3530;
+  border-top: 1px solid var(--grid-stroke);
+  padding-top: 6px;
+}
+
+.sheet-sign-row {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  font-size: 0.84rem;
+}
+
+.sheet-edit-note {
+  color: var(--muted);
+  font-size: 0.74rem;
+}
+
+.disclaimer-box {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #ece9de;
+  color: var(--ink);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.action-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  padding-top: 4px;
+}
+
+.primary-cta {
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
+  flex: 1 1 13rem;
+}
+
+.action-bar button:not(.primary-cta) {
+  flex: 0 1 auto;
+}
+
+.error-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #f5e2de;
+  color: #5f1d14;
+  font-size: 0.9rem;
+}
+
+.error-banner[hidden] { display: none; }
+
+.print-area { display: none; }
+
+dialog {
+  color: inherit;
+  width: min(92vw, 32rem);
+  max-height: 86dvh;
+  overflow: auto;
+  border: 0;
+  border-radius: 18px;
+  background: var(--surface);
+  padding: 20px;
+}
+
+dialog::backdrop { background: #262d294d; }
+
+dialog form {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+dialog h2 { margin: 0; }
+dialog h3 { margin: 1.1rem 0 0.35rem; font-size: 1rem; }
+dialog p { margin-top: 0.25rem; font-size: 0.94rem; }
+
+.prefs-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 0.75rem;
+}
+
+.pref-toggle {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: var(--tap-min);
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #f1efe6;
+  cursor: pointer;
+  font-size: 0.92rem;
+}
+
+.pref-toggle input {
+  width: 20px;
+  height: 20px;
+  margin: 2px 0 0;
+  flex-shrink: 0;
+  accent-color: var(--accent);
+}
+
+#offline { display: block; margin-top: 1rem; text-align: center; }
+
+footer {
+  border-top: 1px solid #d3d3c9;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  font-size: 0.92rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+}
+
+.footer-links a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+footer a, summary { color: var(--accent); cursor: pointer; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+#update[hidden] { display: none; }
+#update { max-width: 100%; padding: 8px 12px; border-radius: 10px; background: var(--btn-bg); overflow-wrap: anywhere; }
+#update:disabled { opacity: 0.6; }
+#updateStatus:not(:empty) { display: block; margin-block: 6px; font-size: 0.94rem; }
+
+#versions { margin-block: 1rem; border-block: 1px solid var(--line); overflow-wrap: anywhere; }
+#versions summary { display: list-item; margin: 0; padding-block: 12px; min-height: 46px; font-weight: 600; cursor: pointer; }
+#versions[open] { padding-bottom: 10px; }
+#versions p { margin: 6px 0 12px; font-size: 0.94rem; line-height: 1.5; }
+.current-version { font-weight: 600; }
+#pastVersions { list-style: none; padding: 0; margin: 0; }
+#pastVersions li { display: flex; align-items: center; gap: 6px; padding: 8px 0; border-top: 1px solid var(--line); flex-wrap: wrap; }
+#pastVersions div { flex: 1 0 6rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+#pastVersions time { display: block; font-weight: 400; font-size: 0.85rem; color: var(--muted); }
+#pastVersions a, #allVersions { display: flex; align-items: center; justify-content: center; font: inherit; color: inherit; background: var(--btn-bg); text-decoration: none; padding: 8px 12px; border-radius: 12px; min-width: 48px; min-height: 44px; text-align: center; touch-action: manipulation; }
+#pastVersions span { display: flex; flex-wrap: wrap; gap: 6px; flex: 2 0 max-content; max-width: 100%; }
+#pastVersions a { flex: 1 0 auto; min-width: 4rem; max-width: 100%; overflow-wrap: break-word; }
+#allVersions { width: 100%; margin-top: 4px; cursor: pointer; }
+#versions [hidden] { display: none; }
+
+#toast {
+  position: fixed;
+  inset: auto auto calc(env(safe-area-inset-bottom, 0px) + 18px) 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--surface);
+  font-size: 0.92rem;
+  max-width: min(92vw, 26rem);
+  box-shadow: 0 6px 20px #0003;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+#toast:popover-open,
+#toast.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#toastAction {
+  min-width: 44px;
+  min-height: 36px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+#toastAction[hidden] { display: none; }
+
+@media (max-width: 899px) {
+  .mobile-tabs {
+    display: flex;
+  }
+
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .workspace[data-mobile-view="edit"] .preview-pane {
+    display: none;
+  }
+
+  .workspace[data-mobile-view="preview"] .editor-pane {
+    display: none;
+  }
+
+  .party-row {
+    grid-template-columns: 1fr auto;
+  }
+
+  .party-row input:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .party-row input:nth-child(2) {
+    grid-column: 1 / 2;
+  }
+
+  .party-row input:nth-child(2):last-child {
+    grid-column: 1 / -1;
+  }
+
+  .action-bar {
+    position: sticky;
+    bottom: 0;
+    background: var(--bg);
+    padding-block: 8px;
+    border-top: 1px solid var(--line);
+    z-index: 2;
+  }
+
+  .action-bar button:not(.primary-cta) {
+    flex: 1 1 6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 10mm 12mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    padding: 0 !important;
+    display: block !important;
+    min-height: 0 !important;
+  }
+
+  main, dialog, #toast {
+    display: none !important;
+  }
+
+  .print-area {
+    display: block !important;
+  }
+
+  .print-sheet {
+    page-break-after: always;
+    break-after: page;
+    break-inside: avoid;
+    padding: 0;
+  }
+
+  .print-sheet:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  .print-sheet .grid-table tbody td {
+    height: 12.5mm !important;
+    font-size: 13pt !important;
+  }
+
+  .print-sheet .grid-table thead th,
+  .print-sheet .grid-table tbody th {
+    background: #ffffff !important;
+  }
+
+  .print-sheet .party-table th {
+    background: #ffffff !important;
+  }
+}
+</style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="brand-wrap">
+        <strong id="appTitle" data-text="appTitle">Taiwan Legal Letter</strong>
+        <span class="ver-meta" dir="ltr"><small id="version"></small><small class="beta-tag"> · Beta</small><small class="byline"> by TaiOne</small></span>
+      </div>
+      <div class="header-controls">
+        <select id="language" aria-label="Language"></select>
+        <button id="help" type="button" aria-label="Help" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <div class="top-strip">
+      <p id="regionBanner" class="region-banner" data-text="regionTag">Taiwan Post 20×10 Certified Legal Letter (存證信函)</p>
+      <div class="stats-bar" aria-live="polite">
+        <span class="stat-pill"><span data-text="statsChars">Chars</span> <strong id="statChars" dir="ltr">0</strong></span>
+        <span class="stat-pill"><span data-text="statsPages">Pages</span> <strong id="statPages" dir="ltr">1</strong></span>
+        <span class="stat-pill"><span data-text="statsCopies">Copies</span> <strong id="statCopies" dir="ltr">3</strong></span>
+        <span class="stat-pill"><span data-text="statsFee">Est. Cert. Fee</span> <strong id="statFee" dir="ltr">NT$ 50</strong></span>
+      </div>
+    </div>
+
+    <div id="mobileTabs" class="mobile-tabs" role="tablist">
+      <button id="tabEdit" type="button" role="tab" aria-selected="true" data-text="tabEdit">Compose</button>
+      <button id="tabPreview" type="button" role="tab" aria-selected="false" data-text="tabPreview">Grid Preview</button>
+    </div>
+
+    <div class="workspace" data-mobile-view="edit">
+      <section id="editorPane" class="pane editor-pane" aria-labelledby="partiesHeading">
+        <div class="card">
+          <h2 id="partiesHeading" data-text="partiesTitle">Sender &amp; Recipients</h2>
+
+          <div class="party-block">
+            <label class="block-label" for="senderName" data-text="senderLabel">Sender</label>
+            <div class="party-row">
+              <input id="senderName" type="text" autocomplete="off" data-ph="namePlaceholder" placeholder="Full Name / Company">
+              <input id="senderAddress" type="text" autocomplete="off" data-ph="addrPlaceholder" placeholder="Postal Code &amp; Full Address (Taiwan)">
+            </div>
+          </div>
+
+          <div class="party-block">
+            <div class="block-head">
+              <span class="block-label" data-text="recipientLabel">Recipient</span>
+              <button id="addRecipient" type="button" class="mini-btn" data-text="addRecipient">+ Add Recipient</button>
+            </div>
+            <div id="recipientsList" class="party-list"></div>
+          </div>
+
+          <div class="party-block">
+            <div class="block-head">
+              <span class="block-label" data-text="copyLabel">Copy Recipient</span>
+              <button id="addCopy" type="button" class="mini-btn" data-text="addCopy">+ Add Copy (CC)</button>
+            </div>
+            <div id="copiesList" class="party-list"></div>
+          </div>
+
+          <div class="party-block date-block">
+            <span class="block-label" data-text="rocDateLabel">Letter Date (ROC Year)</span>
+            <div class="date-row">
+              <span data-text="rocPrefix">ROC</span>
+              <input id="rocYear" type="number" inputmode="numeric" min="1" max="999" aria-label="ROC Year">
+              <span data-text="rocYearUnit">Yr</span>
+              <input id="rocMonth" type="number" inputmode="numeric" min="1" max="12" aria-label="Month">
+              <span data-text="rocMonthUnit">Mo</span>
+              <input id="rocDay" type="number" inputmode="numeric" min="1" max="31" aria-label="Day">
+              <span data-text="rocDayUnit">Day</span>
+              <button id="fillToday" type="button" class="mini-btn" data-text="fillToday">Today</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card body-card">
+          <div class="block-head">
+            <label class="block-label" for="letterBody" data-text="bodyTitle">Letter Body (20 × 10 = 200 chars / page)</label>
+          </div>
+          <div class="editor-tools">
+            <button id="insertIndent" type="button" class="mini-btn" data-text="insertIndent">Indent 2</button>
+            <button id="loadSample" type="button" class="mini-btn" data-text="loadSample">Load Sample</button>
+            <button id="clearDraft" type="button" class="mini-btn danger-ghost" data-text="clearDraft">Clear</button>
+          </div>
+          <textarea id="letterBody" rows="9" data-ph="bodyPlaceholder" placeholder="Write your certified legal letter here..."></textarea>
+          <p class="privacy-note" data-text="privacyNote">100% local in your browser — nothing is uploaded or stored on any server.</p>
+        </div>
+      </section>
+
+      <section id="previewPane" class="pane preview-pane" aria-label="20x10 Grid Preview">
+        <div class="preview-bar">
+          <div class="pager">
+            <button id="prevPage" type="button" aria-label="Previous page">‹</button>
+            <span id="pageIndicator" dir="ltr">1 / 1</span>
+            <button id="nextPage" type="button" aria-label="Next page">›</button>
+          </div>
+        </div>
+        <div id="sheetPreview" class="sheet-frame" data-grid-style="red"></div>
+        <p id="disclaimerResult" class="disclaimer-box" data-text="disclaimer"></p>
+      </section>
+    </div>
+
+    <div class="action-bar">
+      <button id="printAll" type="button" class="primary-cta">Print A4 (3 Copies)</button>
+      <button id="printSingle" type="button" data-text="printSingle">Print 1 Draft</button>
+      <button id="copyText" type="button" data-text="copyText">Copy Text</button>
+      <button id="shareSummary" type="button" data-text="shareSummary">Share</button>
+    </div>
+
+    <div id="errorBanner" class="error-banner" hidden role="alert">
+      <span data-text="toastRecovery">An unexpected display error occurred. Your text is safe locally.</span>
+      <button id="resetAppView" type="button" class="mini-btn" data-text="toastResetApp">Reset View</button>
+    </div>
+  </main>
+
+  <div id="printArea" class="print-area" aria-hidden="true"></div>
+
+  <dialog aria-labelledby="guide">
+    <form method="dialog">
+      <h2 id="guide" data-text="help">Help</h2>
+      <button id="close" aria-label="Close">×</button>
+    </form>
+
+    <section class="prefs-section">
+      <h3 data-text="prefsTitle">Formatting Preferences</h3>
+      <label class="pref-toggle">
+        <input id="optFullWidth" type="checkbox" checked>
+        <span data-text="optFullWidth">Auto-convert half-width punctuation &amp; numbers to full-width</span>
+      </label>
+      <label class="pref-toggle">
+        <input id="optRedGrid" type="checkbox" checked>
+        <span data-text="optRedGrid">Use traditional red grid lines</span>
+      </label>
+    </section>
+
+    <section class="guide-section">
+      <h3 data-text="guideTitle">How to Use</h3>
+      <p data-guide="guideGrid"></p>
+      <p data-guide="guidePrint"></p>
+      <p data-guide="guideDisclaimer"></p>
+      <p data-guide="guidePrivacy"></p>
+    </section>
+
+    <p data-text="fixedVersion"></p>
+    <footer>
+      <p data-text="author"></p>
+      <div class="footer-links">
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=tw-legal-letter&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
+        <details dir="ltr" lang="en"><summary>© 2026 TaiOne · MIT License</summary><pre>MIT License
+
+Copyright (c) 2026 TaiOne
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre></details>
+      </div>
+    </footer>
+  </dialog>
+
+  <div id="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastMessage"></span>
+    <button id="toastAction" type="button" hidden></button>
+  </div>
+<script>
+const RELEASE = 'v001';
+</script>
+<script>
+'use strict';
+
+// (A) Hard-region Taiwan tool: UI supports zh-TW (native) + en (international fallback).
+// All other browser languages safely fall back to en (or zh-TW for zh-Hant/HK/MO).
+const messages = {
+  "en": {
+    "name": "English",
+    "appTitle": "Taiwan Legal Letter",
+    "regionTag": "Taiwan Post 20×10 Certified Legal Letter (存證信函)",
+    "language": "Language",
+    "auto": "Automatic",
+    "help": "Help",
+    "close": "Close",
+    "tabEdit": "Compose",
+    "tabPreview": "Grid Preview",
+    "partiesTitle": "Sender & Recipients",
+    "senderLabel": "Sender (寄件人)",
+    "recipientLabel": "Recipient (收件人)",
+    "copyLabel": "Copy Recipient (副本)",
+    "namePlaceholder": "Full Name / Company",
+    "addrPlaceholder": "Postal Code & Full Address (Taiwan)",
+    "addRecipient": "+ Add Recipient",
+    "addCopy": "+ Add Copy (CC)",
+    "removeParty": "Remove",
+    "rocDateLabel": "Letter Date (ROC Year)",
+    "rocPrefix": "ROC",
+    "rocYearUnit": "Yr",
+    "rocMonthUnit": "Mo",
+    "rocDayUnit": "Day",
+    "fillToday": "Today",
+    "bodyTitle": "Letter Body (20 × 10 = 200 chars / page)",
+    "insertIndent": "Indent 2",
+    "loadSample": "Load Sample",
+    "clearDraft": "Clear",
+    "bodyPlaceholder": "Write your certified legal letter here. Each character (including punctuation) occupies one cell; press Enter to start a new row.",
+    "privacyNote": "100% local in your browser — nothing is uploaded or stored on any server.",
+    "statsChars": "Chars",
+    "statsPages": "Pages",
+    "statsCopies": "Copies",
+    "statsFee": "Est. Cert. Fee",
+    "prevPage": "Previous page",
+    "nextPage": "Next page",
+    "pageOf": "Page {current} / {total}",
+    "printAll": "Print A4 ({count} Copies)",
+    "printSingle": "Print 1 Draft",
+    "copyText": "Copy Text",
+    "shareSummary": "Share",
+    "disclaimer": "For local formatting reference only; not formal legal advice. Actual acceptance, copy count, certification fee, and double-registered postage follow Chunghwa Post's latest Postal Operating Rules (20×10 grid, NT$50 first page + NT$30/extra page, 50% per extra copy).",
+    "toastLoadedSample": "Sample rental deposit notice loaded.",
+    "toastCleared": "Draft cleared.",
+    "toastUndo": "Undo",
+    "toastRestored": "Draft restored.",
+    "toastCopied": "Formatted text copied.",
+    "toastCopyFail": "Unable to copy automatically. Select and copy manually.",
+    "toastShared": "Summary copied to clipboard.",
+    "toastShareText": "Taiwan Legal Letter (20×10) · {chars} chars · {pages} page(s) · {copies} copies (100% local, zero upload)",
+    "toastRecovery": "An unexpected display error occurred. Your text is safe locally.",
+    "toastResetApp": "Reset View",
+    "sampleSenderName": "Lin Xiao-Ming",
+    "sampleSenderAddr": "106 No. 123, Sec. 2, Dunhua S. Rd., Da'an Dist., Taipei City",
+    "sampleRecName": "Wang Da-Hua",
+    "sampleRecAddr": "110 No. 45, Sec. 5, Zhongxiao E. Rd., Xinyi Dist., Taipei City",
+    "sampleBody": "　　本人前於中華民國114年1月1日向台端承租位於台北市信義區忠孝東路五段45號5樓之房屋，並交付押金新台幣40,000元整。租賃期間已於115年12月20日屆滿，本人亦已依約完成點交返還房屋。\n　　惟台端迄今仍未依約退還前述押金，特此函告台端請於文到後七日內，將押金新台幣40,000元匯入本人帳戶，逾期未還，本人將依法主張權利，希勿自誤。",
+    "prefsTitle": "Formatting Preferences",
+    "optFullWidth": "Auto-convert half-width punctuation, spaces & numbers to full-width (recommended by Chunghwa Post)",
+    "optRedGrid": "Use traditional red grid lines (uncheck for monochrome photocopy grid)",
+    "guideTitle": "How to Use (Taiwan Post Standard)",
+    "guideGrid": "1. **20×10 Standard Grid**: Each page contains 10 rows × 20 cells (200 characters per page). Every Chinese character, number, letter, and punctuation mark occupies **one cell**; pressing Enter jumps to the next row.",
+    "guidePrint": "2. **Triplicate Printing (一式三份)**: One sender and one recipient require **3 copies** (Original for recipient, Sender copy, Post Office archive copy). Adding each extra recipient or CC automatically adds **1 more copy**. Send via **Double Registered Mail (雙掛號)** to retain signed delivery proof.",
+    "guideDisclaimer": "3. **Legal & Fee Reference Notice**: This tool is **for local formatting reference only and does not constitute formal legal advice**. Fee estimates follow Chunghwa Post's Postal Operating Rules (Base triplicate: NT$50 for page 1, NT$30 per extra page; extra copies at 50%; double-registered postage extra). Please verify final rules at your local post office counter.",
+    "guidePrivacy": "4. **Zero-Upload Local Privacy**: All names, addresses, and letter content stay strictly in your browser's local storage. Share links never include your private text.",
+    "pastTitle": "Version history",
+    "pastCurrent": "Current version",
+    "pastHint": "Open a fixed version in a new tab with separate settings, or download its HTML file. Your current app stays unchanged.",
+    "openPast": "Open",
+    "savePast": "Download",
+    "pastAll": "Show all versions",
+    "pastLoading": "Loading…",
+    "pastEmpty": "No earlier versions available.",
+    "pastUnavailable": "Connect to the internet and reopen version history to retry.",
+    "installApple": "In Safari, tap Share → Add to Home Screen → Add.",
+    "installAndroid": "In Chrome, open the ⋮ menu and choose Install or Add to Home screen. Follow the prompts.",
+    "download": "Download offline HTML",
+    "browserUpdates": "Your browser checks for updates when you open this page.",
+    "updates": "To update this installed app, select “Check for updates and install”. The new version takes effect next time you open it.",
+    "downloadHelp": "Save the current version as an offline HTML file. This does not update the installed app. Download again for a newer version.",
+    "fixedVersion": "The HTML file never updates itself, even online. Download it again for a newer version.",
+    "author": "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.",
+    "feedback": "Report issue / suggestion / wish",
+    "otherApps": "See TaiOne’s other apps ↗",
+    "checkUpdate": "Check for updates and install",
+    "checking": "Checking…",
+    "latest": "Already up to date.",
+    "updated": "Update saved. It will apply next time you open the app.",
+    "updateFailed": "Update failed. Try again when online."
+  },
+  "zh-TW": {
+    "name": "繁體中文",
+    "appTitle": "郵局存證信函格線",
+    "regionTag": "適用台灣｜中華郵政 20×10 標準格式",
+    "language": "語言",
+    "auto": "自動偵測",
+    "help": "使用說明",
+    "close": "關閉",
+    "tabEdit": "填寫內容",
+    "tabPreview": "格線預覽",
+    "partiesTitle": "寄件人與收件人資料",
+    "senderLabel": "寄件人",
+    "recipientLabel": "收件人",
+    "copyLabel": "副本收件人",
+    "namePlaceholder": "姓名或公司名稱",
+    "addrPlaceholder": "郵遞區號與詳細地址",
+    "addRecipient": "+ 新增收件人",
+    "addCopy": "+ 新增副本",
+    "removeParty": "移除",
+    "rocDateLabel": "寄發日期（民國年）",
+    "rocPrefix": "中華民國",
+    "rocYearUnit": "年",
+    "rocMonthUnit": "月",
+    "rocDayUnit": "日",
+    "fillToday": "帶入今日",
+    "bodyTitle": "信函內文（每頁 10 行 × 20 格，共 200 字）",
+    "insertIndent": "段首空兩格",
+    "loadSample": "載入範例",
+    "clearDraft": "清空",
+    "bodyPlaceholder": "請輸入存證信函內文。每字與標點各占一格，按 Enter 會自動換至下一行開頭。",
+    "privacyNote": "100% 本機瀏覽器運算，所有姓名、地址與內文絕不上傳任何伺服器。",
+    "statsChars": "字數",
+    "statsPages": "頁數",
+    "statsCopies": "份數",
+    "statsFee": "存證費參考",
+    "prevPage": "上一頁",
+    "nextPage": "下一頁",
+    "pageOf": "第 {current} 頁 / 共 {total} 頁",
+    "printAll": "列印 A4 一式 {count} 份",
+    "printSingle": "列印單份草稿",
+    "copyText": "複製全文",
+    "shareSummary": "分享",
+    "disclaimer": "僅供本機排版試算參考，非正式法律意見；實際格式、份數、規費與郵資以中華郵政最新公告為準（依中華郵政 20×10 格線及《郵務營業規章》常數：首頁 50 元、續頁每頁 30 元，加具副本減半）。",
+    "toastLoadedSample": "已載入租賃押金返還催告範例。",
+    "toastCleared": "已清空內容。",
+    "toastUndo": "復原",
+    "toastRestored": "已復原先前內容。",
+    "toastCopied": "已複製排版文字。",
+    "toastCopyFail": "無法自動複製，請手動選取複製。",
+    "toastShared": "已複製摘要與連結。",
+    "toastShareText": "郵局存證信函格線產生器｜共 {chars} 字・{pages} 頁・一式 {copies} 份（100% 本機排版、零上傳）",
+    "toastRecovery": "畫面發生未預期錯誤，您的草稿仍安全留在本機。",
+    "toastResetApp": "重整畫面",
+    "sampleSenderName": "林小明",
+    "sampleSenderAddr": "106 台北市大安區敦化南路二段123號3樓",
+    "sampleRecName": "王大華",
+    "sampleRecAddr": "110 台北市信義區忠孝東路五段45號5樓",
+    "sampleBody": "　　本人前於中華民國114年1月1日向台端承租位於台北市信義區忠孝東路五段45號5樓之房屋，並交付押金新台幣40,000元整。租賃期間已於115年12月20日屆滿，本人亦已依約完成點交返還房屋。\n　　惟台端迄今仍未依約退還前述押金，特此函告台端請於文到後七日內，將押金新台幣40,000元匯入本人帳戶，逾期未還，本人將依法主張權利，希勿自誤。",
+    "prefsTitle": "排版偏好設定",
+    "optFullWidth": "自動將半形標點、空白與英數轉為全形（符合中華郵政標準對齊）",
+    "optRedGrid": "使用傳統郵局紅格線（取消勾選則改為純黑影印格線）",
+    "guideTitle": "使用說明與郵局規範",
+    "guideGrid": "1. **20×10 標準格線**：每頁固定 10 行、每行 20 格（共 200 格）。中文、數字、英文字母與標點符號皆**各占一格**，按 Enter 會跳至下一行開頭。",
+    "guidePrint": "2. **一式三份列印**：1 位寄件人寄給 1 位收件人需準備**一式 3 份**（正本寄交收件人、寄件人留存副本、郵局存查副本）；每增加 1 位收件人或副本收件人，系統會自動多印 1 份副本。建議以**掛號附回執（雙掛號）**寄出，保留簽收證明。",
+    "guideDisclaimer": "3. **免責聲明與規範常數來源**：本工具**僅供本機排版試算參考，非正式法律意見**。存證費參考常數依中華郵政公告與《郵務營業規章》（基本一式三份：首頁 50 元、續頁每頁 30 元；每增一份副本減半；附件每張 30 元；掛號及回執郵資另計），實際收費與寄件規定以中華郵政櫃台為準。",
+    "guidePrivacy": "4. **100% 本機零上傳**：您填寫的姓名、地址與信函內文僅儲存在目前裝置的瀏覽器本機空間，絕不上傳雲端；分享按鈕亦不會夾帶任何私人內文。",
+    "pastTitle": "歷史版本",
+    "pastCurrent": "目前版本",
+    "pastHint": "開啟舊版會另開分頁，版本固定、設定分開保存，不影響目前版本。也可下載單檔 HTML。",
+    "openPast": "開啟",
+    "savePast": "下載",
+    "pastAll": "顯示全部版本",
+    "pastLoading": "載入中…",
+    "pastEmpty": "目前沒有可用的舊版。",
+    "pastUnavailable": "無法載入。請確認網路連線後重新展開歷史版本。",
+    "installApple": "在 Safari 點「分享」→「加入主畫面」→「加入」。",
+    "installAndroid": "在 Chrome 點「⋮」，選擇「安裝」或「加到主畫面」，再依畫面提示操作。",
+    "download": "下載離線版 HTML",
+    "browserUpdates": "連網開啟或重新載入時，瀏覽器會自動檢查並套用新版。",
+    "updates": "主畫面版只在你按「檢查更新並安裝」時更新，下次開啟時生效。",
+    "downloadHelp": "另存目前版本為離線 HTML。下載不會更新主畫面版。要用新版，請更新後再下載。",
+    "fixedVersion": "離線 HTML 即使連網也不會自動更新。想用新版時，請重新下載。",
+    "author": "TaiOne，諧音「臺灣」。希望你喜歡這些小工具，也因此多喜歡臺灣一點。",
+    "feedback": "回報問題／建議／敲碗",
+    "otherApps": "查看 TaiOne 的其他應用程式 ↗",
+    "checkUpdate": "檢查更新並安裝",
+    "checking": "檢查中…",
+    "latest": "已是最新版。",
+    "updated": "新版已下載，下次開啟時生效。",
+    "updateFailed": "更新失敗，請確認連線後再試。"
+  }
+};
+
+function matchLanguage(tag) {
+  if (!tag) return;
+  const [base, ...parts] = tag.toLowerCase().replaceAll('_', '-').split('-');
+  if (base === 'zh') {
+    if (parts.includes('hant')) return 'zh-TW';
+    if (parts.includes('hans')) return undefined;
+    return parts.some(part => ['tw', 'hk', 'mo'].includes(part)) ? 'zh-TW' : undefined;
+  }
+  if (base === 'en') return 'en';
+}
+
+function detectLanguage(preferences, language) {
+  const primary = preferences?.[0] || language;
+  return matchLanguage(primary) || 'en';
+}
+
+if (typeof module !== 'undefined') module.exports = { messages, matchLanguage, detectLanguage };
+</script>
+<script>
+'use strict';
+
+// Pure deterministic 20x10 grid pagination & fee reference engine for
+// Taiwan Post Certified Legal Letters (中華郵政存證信函).
+// Zero DOM or network dependencies.
+
+const GRID_COLS = 20;
+const GRID_ROWS = 10;
+const CELLS_PER_PAGE = GRID_COLS * GRID_ROWS;
+const ROW_LABELS = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
+
+// Chunghwa Post Postal Operating Rules reference constants (NT$).
+const FEE_RULES = Object.freeze({
+  firstPage: 50,
+  extraPage: 30,
+  copyMultiplier: 0.5,
+  attachmentPerSheet: 30,
+  maxEditsPerPage: 20,
+  retentionYears: 3
+});
+
+const PUNCT_MAP = Object.freeze({
+  ',': '，',
+  ';': '；',
+  ':': '：',
+  '?': '？',
+  '!': '！',
+  '(': '（',
+  ')': '）',
+  '[': '「',
+  ']': '」',
+  '{': '｛',
+  '}': '｝',
+  '<': '＜',
+  '>': '＞',
+  '/': '／',
+  '\\': '＼',
+  '+': '＋',
+  '-': '－',
+  '=': '＝',
+  '_': '＿',
+  '@': '＠',
+  '#': '＃',
+  '$': '＄',
+  '%': '％',
+  '&': '＆',
+  '*': '＊',
+  '~': '～',
+  '"': '＂',
+  "'": '＇'
+});
+
+function createEmptyPage() {
+  return Array.from({ length: GRID_ROWS }, () => Array(GRID_COLS).fill(''));
+}
+
+function splitGraphemes(text) {
+  if (typeof Intl !== 'undefined' && typeof Intl.Segmenter === 'function') {
+    const segmenter = new Intl.Segmenter('zh-TW', { granularity: 'grapheme' });
+    return Array.from(segmenter.segment(text), item => item.segment);
+  }
+  return Array.from(text);
+}
+
+function toFullWidthChar(ch, prevChar, nextChar) {
+  if (ch === ' ') return '\u3000';
+  if (ch === '.') {
+    const betweenDigits = /\d/.test(prevChar || '') && /\d/.test(nextChar || '');
+    return betweenDigits ? '．' : '。';
+  }
+  if (Object.hasOwn(PUNCT_MAP, ch)) return PUNCT_MAP[ch];
+  const code = ch.charCodeAt(0);
+  if (code >= 0x21 && code <= 0x7e) {
+    return String.fromCharCode(code + 0xfee0);
+  }
+  return ch;
+}
+
+function normalizeBodyText(rawText, autoFullWidth = true) {
+  const clean = String(rawText ?? '')
+    .replaceAll('\r\n', '\n')
+    .replaceAll('\r', '\n')
+    .replaceAll('\t', autoFullWidth ? '\u3000\u3000' : '  ');
+  if (!autoFullWidth) return clean;
+  const chars = Array.from(clean);
+  let out = '';
+  for (let i = 0; i < chars.length; i++) {
+    const ch = chars[i];
+    if (ch === '\n') {
+      out += '\n';
+      continue;
+    }
+    out += toFullWidthChar(ch, chars[i - 1], chars[i + 1]);
+  }
+  return out;
+}
+
+function countNonSpaceChars(text) {
+  let count = 0;
+  for (const ch of splitGraphemes(text)) {
+    if (!/^[\s\u3000]+$/.test(ch)) count++;
+  }
+  return count;
+}
+
+function paginateLetter(rawText, options = {}) {
+  const autoFullWidth = options.autoFullWidth !== false;
+  const normalized = normalizeBodyText(rawText, autoFullWidth);
+  const trimmed = normalized.replace(/\n+$/, '');
+
+  if (!trimmed) {
+    return {
+      pages: [createEmptyPage()],
+      totalPages: 1,
+      charCount: 0,
+      cellCount: 0,
+      normalizedText: ''
+    };
+  }
+
+  const lines = trimmed.split('\n');
+  const pages = [createEmptyPage()];
+  let pageIdx = 0;
+  let row = 0;
+  let col = 0;
+  let cellCount = 0;
+  let charCount = 0;
+  let pendingNewPage = false;
+
+  const ensurePage = () => {
+    if (pendingNewPage || row >= GRID_ROWS) {
+      pages.push(createEmptyPage());
+      pageIdx = pages.length - 1;
+      row = 0;
+      col = 0;
+      pendingNewPage = false;
+    }
+  };
+
+  for (let lineIdx = 0; lineIdx < lines.length; lineIdx++) {
+    const line = lines[lineIdx];
+    const graphemes = splitGraphemes(line);
+
+    if (graphemes.length > 0) {
+      for (const g of graphemes) {
+        if (col >= GRID_COLS) {
+          col = 0;
+          row++;
+        }
+        if (row >= GRID_ROWS) {
+          pendingNewPage = true;
+        }
+        ensurePage();
+        pages[pageIdx][row][col] = g;
+        col++;
+        cellCount++;
+        if (!/^[\s\u3000]+$/.test(g)) charCount++;
+      }
+    }
+
+    if (lineIdx < lines.length - 1) {
+      row++;
+      col = 0;
+      if (row >= GRID_ROWS) {
+        pendingNewPage = true;
+      }
+    }
+  }
+
+  return {
+    pages,
+    totalPages: pages.length,
+    charCount,
+    cellCount,
+    normalizedText: trimmed
+  };
+}
+
+function calculateCopiesAndFees({ pages = 1, recipientsCount = 1, copyRecipientsCount = 0, attachmentsCount = 0 } = {}) {
+  const safePages = Math.max(1, Math.floor(Number(pages) || 1));
+  const safeRecipients = Math.max(1, Math.floor(Number(recipientsCount) || 1));
+  const safeCopies = Math.max(0, Math.floor(Number(copyRecipientsCount) || 0));
+  const safeAttachments = Math.max(0, Math.floor(Number(attachmentsCount) || 0));
+
+  const totalCopies = 2 + safeRecipients + safeCopies;
+  const extraCopies = Math.max(0, totalCopies - 3);
+  const baseFee = FEE_RULES.firstPage + Math.max(0, safePages - 1) * FEE_RULES.extraPage;
+  const perExtraCopy = Math.round(baseFee * FEE_RULES.copyMultiplier);
+  const extraCopyFee = extraCopies * perExtraCopy;
+  const attachmentFee = safeAttachments * FEE_RULES.attachmentPerSheet;
+  const totalCertFee = baseFee + extraCopyFee + attachmentFee;
+
+  return {
+    totalCopies,
+    extraCopies,
+    baseFee,
+    extraCopyFee,
+    attachmentFee,
+    totalCertFee
+  };
+}
+
+function buildCopyDescriptors(recipients = [], copyRecipients = []) {
+  const cleanRecipients = recipients.length ? recipients : [{ name: '', address: '' }];
+  const list = [];
+  cleanRecipients.forEach((rec, idx) => {
+    const labelName = (rec?.name || '').trim();
+    const tag = cleanRecipients.length > 1 ? ` #${idx + 1}` : '';
+    list.push({
+      kind: 'original',
+      badgeZh: labelName ? `正本（寄交收件人${tag}：${labelName}）` : `正本（寄交收件人${tag}）`,
+      badgeEn: labelName ? `Original — Recipient${tag}: ${labelName}` : `Original — Recipient${tag}`
+    });
+  });
+  copyRecipients.forEach((cc, idx) => {
+    const labelName = (cc?.name || '').trim();
+    const tag = copyRecipients.length > 1 ? ` #${idx + 1}` : '';
+    list.push({
+      kind: 'cc',
+      badgeZh: labelName ? `副本（寄交副本收件人${tag}：${labelName}）` : `副本（寄交副本收件人${tag}）`,
+      badgeEn: labelName ? `Copy — CC${tag}: ${labelName}` : `Copy — CC${tag}`
+    });
+  });
+  list.push({
+    kind: 'sender',
+    badgeZh: '副本（寄件人留存）',
+    badgeEn: 'Copy — Sender Retention'
+  });
+  list.push({
+    kind: 'post',
+    badgeZh: '副本（郵局存查）',
+    badgeEn: 'Copy — Post Office Archive'
+  });
+  return list;
+}
+
+function formatRocDate(date = new Date()) {
+  const d = date instanceof Date && !Number.isNaN(date.getTime()) ? date : new Date();
+  return {
+    rocYear: String(d.getFullYear() - 1911),
+    month: String(d.getMonth() + 1),
+    day: String(d.getDate())
+  };
+}
+
+if (typeof module !== 'undefined') {
+  module.exports = {
+    GRID_COLS,
+    GRID_ROWS,
+    CELLS_PER_PAGE,
+    ROW_LABELS,
+    FEE_RULES,
+    splitGraphemes,
+    toFullWidthChar,
+    normalizeBodyText,
+    countNonSpaceChars,
+    paginateLetter,
+    calculateCopiesAndFees,
+    buildCopyDescriptors,
+    formatRocDate
+  };
+}
+</script>
+<script>
+'use strict';
+
+const el = id => document.getElementById(id);
+const LANG_KEY = 'tw-legal-letter.language';
+const DRAFT_KEY = 'tw-legal-letter.draft.v1';
+const PREFS_KEY = 'tw-legal-letter.prefs.v1';
+
+const languageSelect = el('language');
+const dialog = document.querySelector('dialog');
+const toast = el('toast');
+const toastMessage = el('toastMessage');
+const toastAction = el('toastAction');
+const workspace = document.querySelector('.workspace');
+
+let toastTimer = 0;
+let undoSnapshot = null;
+let currentPage = 0;
+let activeLang = 'en';
+
+function createDefaultDraft() {
+  const today = formatRocDate();
+  return {
+    schemaVersion: 1,
+    sender: { name: '', address: '' },
+    recipients: [{ name: '', address: '' }],
+    copyRecipients: [],
+    rocYear: today.rocYear,
+    rocMonth: today.month,
+    rocDay: today.day,
+    body: ''
+  };
+}
+
+function createDefaultPrefs() {
+  return {
+    schemaVersion: 1,
+    autoFullWidth: true,
+    redGrid: true
+  };
+}
+
+function safeReadJson(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    if (!raw) return fallback;
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' ? parsed : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function safeWriteJson(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    // Ignore storage quota or private browsing errors
+  }
+}
+
+function loadDraft() {
+  const defaults = createDefaultDraft();
+  const saved = safeReadJson(DRAFT_KEY, null);
+  if (!saved) return defaults;
+  const recipients = Array.isArray(saved.recipients) && saved.recipients.length
+    ? saved.recipients.slice(0, 10).map(r => ({
+        name: String(r?.name ?? ''),
+        address: String(r?.address ?? '')
+      }))
+    : defaults.recipients;
+  const copyRecipients = Array.isArray(saved.copyRecipients)
+    ? saved.copyRecipients.slice(0, 10).map(c => ({
+        name: String(c?.name ?? ''),
+        address: String(c?.address ?? '')
+      }))
+    : [];
+  return {
+    schemaVersion: 1,
+    sender: {
+      name: String(saved.sender?.name ?? ''),
+      address: String(saved.sender?.address ?? '')
+    },
+    recipients,
+    copyRecipients,
+    rocYear: String(saved.rocYear ?? defaults.rocYear),
+    rocMonth: String(saved.rocMonth ?? defaults.rocMonth),
+    rocDay: String(saved.rocDay ?? defaults.rocDay),
+    body: String(saved.body ?? '')
+  };
+}
+
+function loadPrefs() {
+  const defaults = createDefaultPrefs();
+  const saved = safeReadJson(PREFS_KEY, null);
+  if (!saved) return defaults;
+  return {
+    schemaVersion: 1,
+    autoFullWidth: saved.autoFullWidth !== false,
+    redGrid: saved.redGrid !== false
+  };
+}
+
+let draft = loadDraft();
+let prefs = loadPrefs();
+let choice = matchLanguage(new URLSearchParams(location.search).get('lang'));
+try { choice ||= matchLanguage(localStorage.getItem(LANG_KEY)); } catch {}
+
+function showToast(message, durationMs = 1800, actionLabel = '', onAction = null) {
+  if (!toast || !toastMessage || !toastAction) return;
+  clearTimeout(toastTimer);
+  toastMessage.textContent = String(message ?? '');
+  if (actionLabel && typeof onAction === 'function') {
+    toastAction.textContent = actionLabel;
+    toastAction.hidden = false;
+    toastAction.onclick = () => {
+      onAction();
+      hideToast();
+    };
+  } else {
+    toastAction.hidden = true;
+    toastAction.onclick = null;
+  }
+  if (typeof toast.showPopover === 'function') {
+    try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
+    try { toast.showPopover(); } catch {}
+  }
+  toast.classList.add('show');
+  toastTimer = setTimeout(hideToast, durationMs);
+}
+
+function hideToast() {
+  if (!toast) return;
+  clearTimeout(toastTimer);
+  toast.classList.remove('show');
+  if (typeof toast.hidePopover === 'function') {
+    try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
+  }
+}
+
+function renderBoldText(node, markdownText) {
+  node.replaceChildren();
+  const parts = String(markdownText ?? '').split(/(\*\*[^*]+\*\*)/g);
+  for (const part of parts) {
+    if (part.startsWith('**') && part.endsWith('**')) {
+      const strong = document.createElement('strong');
+      strong.textContent = part.slice(2, -2);
+      node.append(strong);
+    } else if (part) {
+      node.append(document.createTextNode(part));
+    }
+  }
+}
+
+function formatTemplate(templateStr, vars) {
+  let out = String(templateStr ?? '');
+  for (const [k, v] of Object.entries(vars)) {
+    out = out.replaceAll('{' + k + '}', String(v));
+  }
+  return out;
+}
+
+function buildPartyInputRows(container, items, kind) {
+  const t = messages[activeLang];
+  container.replaceChildren();
+  items.forEach((item, idx) => {
+    const row = document.createElement('div');
+    row.className = 'party-row';
+
+    const nameInput = document.createElement('input');
+    nameInput.type = 'text';
+    nameInput.autocomplete = 'off';
+    nameInput.placeholder = t.namePlaceholder;
+    nameInput.value = item.name;
+    nameInput.setAttribute('aria-label', `${kind === 'recipient' ? t.recipientLabel : t.copyLabel} ${idx + 1} ${t.namePlaceholder}`);
+    nameInput.oninput = () => {
+      items[idx].name = nameInput.value;
+      saveAndRender(false);
+    };
+
+    const addrInput = document.createElement('input');
+    addrInput.type = 'text';
+    addrInput.autocomplete = 'off';
+    addrInput.placeholder = t.addrPlaceholder;
+    addrInput.value = item.address;
+    addrInput.setAttribute('aria-label', `${kind === 'recipient' ? t.recipientLabel : t.copyLabel} ${idx + 1} ${t.addrPlaceholder}`);
+    addrInput.oninput = () => {
+      items[idx].address = addrInput.value;
+      saveAndRender(false);
+    };
+
+    row.append(nameInput, addrInput);
+
+    if (kind === 'copy' || items.length > 1) {
+      const removeBtn = document.createElement('button');
+      removeBtn.type = 'button';
+      removeBtn.className = 'mini-btn danger-ghost';
+      removeBtn.textContent = t.removeParty;
+      removeBtn.onclick = () => {
+        items.splice(idx, 1);
+        renderParties();
+        saveAndRender(true);
+      };
+      row.append(removeBtn);
+    }
+
+    container.append(row);
+  });
+}
+
+function renderParties() {
+  el('senderName').value = draft.sender.name;
+  el('senderAddress').value = draft.sender.address;
+  el('rocYear').value = draft.rocYear;
+  el('rocMonth').value = draft.rocMonth;
+  el('rocDay').value = draft.rocDay;
+  el('letterBody').value = draft.body;
+  buildPartyInputRows(el('recipientsList'), draft.recipients, 'recipient');
+  buildPartyInputRows(el('copiesList'), draft.copyRecipients, 'copy');
+}
+
+function createSheetElement({ pageGrid, pageIndex, totalPages, copyBadge }) {
+  const sheet = document.createElement('article');
+  sheet.className = 'sheet';
+
+  const header = document.createElement('div');
+  header.className = 'sheet-header';
+  const title = document.createElement('span');
+  title.className = 'sheet-title';
+  title.textContent = '郵局存證信函用紙';
+  header.append(title);
+
+  if (copyBadge) {
+    const badge = document.createElement('span');
+    badge.className = 'sheet-copy-badge';
+    badge.textContent = copyBadge;
+    header.append(badge);
+  }
+
+  const pageNum = document.createElement('span');
+  pageNum.className = 'sheet-page-num';
+  pageNum.textContent = `第 ${pageIndex + 1} 頁 ／ 共 ${totalPages} 頁`;
+  header.append(pageNum);
+  sheet.append(header);
+
+  // Party header table (full on Page 1, compact summary on continuation pages)
+  const partyTable = document.createElement('table');
+  partyTable.className = 'party-table';
+  const partyBody = document.createElement('tbody');
+
+  const addPartyRow = (label, text) => {
+    const tr = document.createElement('tr');
+    const th = document.createElement('th');
+    th.scope = 'row';
+    th.textContent = label;
+    const td = document.createElement('td');
+    td.textContent = text || '　';
+    tr.append(th, td);
+    partyBody.append(tr);
+  };
+
+  const formatPartyLine = p => [p?.name?.trim(), p?.address?.trim()].filter(Boolean).join('　');
+
+  if (pageIndex === 0) {
+    addPartyRow('寄件人', formatPartyLine(draft.sender));
+    draft.recipients.forEach((r, idx) => {
+      const label = draft.recipients.length > 1 ? `收件人 ${idx + 1}` : '收件人';
+      addPartyRow(label, formatPartyLine(r));
+    });
+    if (draft.copyRecipients.length > 0) {
+      const ccLines = draft.copyRecipients
+        .map((c, idx) => (draft.copyRecipients.length > 1 ? `(${idx + 1}) ` : '') + formatPartyLine(c))
+        .filter(Boolean)
+        .join('；');
+      addPartyRow('副本收件人', ccLines);
+    }
+  } else {
+    const recSummary = draft.recipients.map(r => r.name.trim()).filter(Boolean).join('、');
+    addPartyRow('續頁', `寄件人：${draft.sender.name.trim() || '—'}　｜　收件人：${recSummary || '—'}`);
+  }
+
+  partyTable.append(partyBody);
+  sheet.append(partyTable);
+
+  // 20x10 Grid table
+  const gridTable = document.createElement('table');
+  gridTable.className = 'grid-table';
+
+  const thead = document.createElement('thead');
+  const headRow = document.createElement('tr');
+  const corner = document.createElement('th');
+  corner.textContent = '行＼格';
+  headRow.append(corner);
+  for (let c = 1; c <= GRID_COLS; c++) {
+    const th = document.createElement('th');
+    th.textContent = String(c);
+    headRow.append(th);
+  }
+  thead.append(headRow);
+  gridTable.append(thead);
+
+  const tbody = document.createElement('tbody');
+  for (let r = 0; r < GRID_ROWS; r++) {
+    const tr = document.createElement('tr');
+    const rHead = document.createElement('th');
+    rHead.scope = 'row';
+    rHead.textContent = ROW_LABELS[r];
+    tr.append(rHead);
+    for (let c = 0; c < GRID_COLS; c++) {
+      const td = document.createElement('td');
+      const ch = pageGrid[r][c];
+      td.textContent = ch || '';
+      tr.append(td);
+    }
+    tbody.append(tr);
+  }
+  gridTable.append(tbody);
+  sheet.append(gridTable);
+
+  // Footer
+  const footer = document.createElement('div');
+  footer.className = 'sheet-footer';
+  if (pageIndex === totalPages - 1) {
+    const signRow = document.createElement('div');
+    signRow.className = 'sheet-sign-row';
+    const dateSpan = document.createElement('span');
+    dateSpan.textContent = `中華民國 ${draft.rocYear || '___'} 年 ${draft.rocMonth || '__'} 月 ${draft.rocDay || '__'} 日`;
+    const sealSpan = document.createElement('span');
+    sealSpan.textContent = '寄件人簽名或蓋章：________________';
+    signRow.append(dateSpan, sealSpan);
+    footer.append(signRow);
+  }
+  const editNote = document.createElement('div');
+  editNote.className = 'sheet-edit-note';
+  editNote.textContent = '備註：本頁如有增刪塗改，應由寄件人於該處及備註欄註明頁行格數與字數並蓋章（每頁不得逾 20 字）。';
+  footer.append(editNote);
+  sheet.append(footer);
+
+  return sheet;
+}
+
+function renderPreviewAndStats() {
+  const t = messages[activeLang];
+  const result = paginateLetter(draft.body, { autoFullWidth: prefs.autoFullWidth });
+  const feeInfo = calculateCopiesAndFees({
+    pages: result.totalPages,
+    recipientsCount: draft.recipients.length,
+    copyRecipientsCount: draft.copyRecipients.length
+  });
+
+  el('statChars').textContent = String(result.charCount);
+  el('statPages').textContent = String(result.totalPages);
+  el('statCopies').textContent = String(feeInfo.totalCopies);
+  el('statFee').textContent = `NT$ ${feeInfo.totalCertFee}`;
+
+  el('printAll').textContent = formatTemplate(t.printAll, { count: feeInfo.totalCopies });
+
+  if (currentPage >= result.totalPages) currentPage = result.totalPages - 1;
+  if (currentPage < 0) currentPage = 0;
+
+  el('pageIndicator').textContent = formatTemplate(t.pageOf, {
+    current: currentPage + 1,
+    total: result.totalPages
+  });
+  el('prevPage').disabled = currentPage <= 0;
+  el('nextPage').disabled = currentPage >= result.totalPages - 1;
+
+  const previewFrame = el('sheetPreview');
+  previewFrame.dataset.gridStyle = prefs.redGrid ? 'red' : 'black';
+  previewFrame.replaceChildren(
+    createSheetElement({
+      pageGrid: result.pages[currentPage],
+      pageIndex: currentPage,
+      totalPages: result.totalPages,
+      copyBadge: '正本（寄交收件人）'
+    })
+  );
+
+  return { result, feeInfo };
+}
+
+function saveAndRender(shouldRenderParties = false) {
+  safeWriteJson(DRAFT_KEY, draft);
+  if (shouldRenderParties) renderParties();
+  renderPreviewAndStats();
+}
+
+function translate() {
+  const code = choice || detectLanguage(navigator.languages, navigator.language);
+  activeLang = code;
+  const t = messages[code];
+  document.documentElement.lang = code;
+  document.documentElement.dir = 'ltr';
+  document.title = t.appTitle;
+
+  languageSelect.options[0].textContent = t.auto;
+  languageSelect.value = choice || 'auto';
+
+  for (const id of ['language', 'help', 'close']) {
+    const node = el(id);
+    if (node) node.setAttribute('aria-label', t[id]);
+  }
+  el('prevPage').setAttribute('aria-label', t.prevPage);
+  el('nextPage').setAttribute('aria-label', t.nextPage);
+
+  for (const node of document.querySelectorAll('[data-text]')) {
+    const key = node.dataset.text;
+    if (Object.hasOwn(t, key)) node.textContent = t[key];
+  }
+  for (const node of document.querySelectorAll('[data-ph]')) {
+    const key = node.dataset.ph;
+    if (Object.hasOwn(t, key)) node.setAttribute('placeholder', t[key]);
+  }
+  for (const node of document.querySelectorAll('[data-guide]')) {
+    const key = node.dataset.guide;
+    if (Object.hasOwn(t, key)) renderBoldText(node, t[key]);
+  }
+
+  const fb = el('feedback');
+  if (fb) {
+    const ver = typeof RELEASE === 'string' ? RELEASE : '';
+    const params = new URLSearchParams({ app: 'tw-legal-letter', v: ver, lang: code });
+    fb.setAttribute('href', 'https://peterkuo.github.io/webApps/feedback/?' + params.toString());
+  }
+
+  renderParties();
+  renderPreviewAndStats();
+}
+
+function buildPrintSheets(singleDraftOnly) {
+  const { result } = renderPreviewAndStats();
+  const printArea = el('printArea');
+  printArea.dataset.gridStyle = prefs.redGrid ? 'red' : 'black';
+  printArea.replaceChildren();
+
+  const descriptors = singleDraftOnly
+    ? [{ kind: 'draft', badgeZh: '草稿預覽（單份）' }]
+    : buildCopyDescriptors(draft.recipients, draft.copyRecipients);
+
+  for (const copy of descriptors) {
+    for (let p = 0; p < result.totalPages; p++) {
+      const sheet = createSheetElement({
+        pageGrid: result.pages[p],
+        pageIndex: p,
+        totalPages: result.totalPages,
+        copyBadge: copy.badgeZh
+      });
+      const wrapper = document.createElement('div');
+      wrapper.className = 'print-sheet';
+      if (!prefs.redGrid) wrapper.style.setProperty('--grid-stroke', 'var(--grid-black)');
+      wrapper.append(sheet);
+      printArea.append(wrapper);
+    }
+  }
+}
+
+function formatPlainTextForCopy() {
+  const result = paginateLetter(draft.body, { autoFullWidth: prefs.autoFullWidth });
+  const recLines = draft.recipients
+    .map((r, i) => `收件人${draft.recipients.length > 1 ? i + 1 : ''}：${r.name} ${r.address}`.trim())
+    .join('\n');
+  const ccLines = draft.copyRecipients
+    .map((c, i) => `副本收件人${draft.copyRecipients.length > 1 ? i + 1 : ''}：${c.name} ${c.address}`.trim())
+    .join('\n');
+  const header = [
+    '【郵局存證信函】',
+    `寄件人：${draft.sender.name} ${draft.sender.address}`.trim(),
+    recLines,
+    ccLines,
+    `日期：中華民國 ${draft.rocYear} 年 ${draft.rocMonth} 月 ${draft.rocDay} 日`
+  ].filter(Boolean).join('\n');
+  return `${header}\n\n${result.normalizedText}`;
+}
+
+async function copyStringWithToast(text, successMsg) {
+  const t = messages[activeLang];
+  try {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      await navigator.clipboard.writeText(text);
+      showToast(successMsg);
+      return;
+    }
+  } catch {
+    // Fall through to textarea copy fallback
+  }
+  try {
+    const temp = document.createElement('textarea');
+    temp.value = text;
+    temp.setAttribute('readonly', '');
+    temp.style.position = 'fixed';
+    temp.style.opacity = '0';
+    document.body.append(temp);
+    temp.select();
+    const ok = document.execCommand('copy');
+    temp.remove();
+    showToast(ok ? successMsg : t.toastCopyFail, 2400);
+  } catch {
+    showToast(t.toastCopyFail, 2400);
+  }
+}
+
+// Initialize language selector
+el('version').textContent = RELEASE;
+languageSelect.add(new Option('', 'auto'));
+for (const [code, text] of Object.entries(messages)) {
+  languageSelect.add(new Option(text.name, code));
+}
+
+languageSelect.onchange = () => {
+  choice = matchLanguage(languageSelect.value);
+  try {
+    if (choice) localStorage.setItem(LANG_KEY, choice);
+    else localStorage.removeItem(LANG_KEY);
+  } catch {}
+  if (location.protocol !== 'file:') {
+    const url = new URL(location.href);
+    url.searchParams.delete('lang');
+    history.replaceState(null, '', url);
+  }
+  translate();
+};
+
+window.addEventListener('languagechange', () => {
+  if (!choice) translate();
+});
+
+// Wire party & editor inputs
+el('senderName').oninput = e => { draft.sender.name = e.target.value; saveAndRender(false); };
+el('senderAddress').oninput = e => { draft.sender.address = e.target.value; saveAndRender(false); };
+el('rocYear').oninput = e => { draft.rocYear = e.target.value; saveAndRender(false); };
+el('rocMonth').oninput = e => { draft.rocMonth = e.target.value; saveAndRender(false); };
+el('rocDay').oninput = e => { draft.rocDay = e.target.value; saveAndRender(false); };
+el('letterBody').oninput = e => { draft.body = e.target.value; saveAndRender(false); };
+
+el('addRecipient').onclick = () => {
+  if (draft.recipients.length >= 10) return;
+  draft.recipients.push({ name: '', address: '' });
+  saveAndRender(true);
+};
+
+el('addCopy').onclick = () => {
+  if (draft.copyRecipients.length >= 10) return;
+  draft.copyRecipients.push({ name: '', address: '' });
+  saveAndRender(true);
+};
+
+el('fillToday').onclick = () => {
+  const today = formatRocDate();
+  draft.rocYear = today.rocYear;
+  draft.rocMonth = today.month;
+  draft.rocDay = today.day;
+  saveAndRender(true);
+};
+
+el('insertIndent').onclick = () => {
+  const ta = el('letterBody');
+  const start = ta.selectionStart ?? draft.body.length;
+  const end = ta.selectionEnd ?? draft.body.length;
+  const indent = '\u3000\u3000';
+  draft.body = draft.body.slice(0, start) + indent + draft.body.slice(end);
+  saveAndRender(true);
+  ta.focus();
+  ta.setSelectionRange(start + indent.length, start + indent.length);
+};
+
+el('loadSample').onclick = () => {
+  const t = messages[activeLang];
+  const prevSnapshot = JSON.stringify(draft);
+  const today = formatRocDate();
+  draft = {
+    schemaVersion: 1,
+    sender: { name: t.sampleSenderName, address: t.sampleSenderAddr },
+    recipients: [{ name: t.sampleRecName, address: t.sampleRecAddr }],
+    copyRecipients: [],
+    rocYear: today.rocYear,
+    rocMonth: today.month,
+    rocDay: today.day,
+    body: t.sampleBody
+  };
+  currentPage = 0;
+  saveAndRender(true);
+  showToast(t.toastLoadedSample, 4000, t.toastUndo, () => {
+    try { draft = JSON.parse(prevSnapshot); } catch {}
+    saveAndRender(true);
+    showToast(t.toastRestored);
+  });
+};
+
+el('clearDraft').onclick = () => {
+  const t = messages[activeLang];
+  undoSnapshot = JSON.stringify(draft);
+  draft = createDefaultDraft();
+  currentPage = 0;
+  saveAndRender(true);
+  showToast(t.toastCleared, 4500, t.toastUndo, () => {
+    if (!undoSnapshot) return;
+    try { draft = JSON.parse(undoSnapshot); } catch {}
+    undoSnapshot = null;
+    saveAndRender(true);
+    showToast(t.toastRestored);
+  });
+};
+
+// Mobile view tabs
+function setMobileView(view) {
+  workspace.dataset.mobileView = view;
+  el('tabEdit').setAttribute('aria-selected', String(view === 'edit'));
+  el('tabPreview').setAttribute('aria-selected', String(view === 'preview'));
+}
+el('tabEdit').onclick = () => setMobileView('edit');
+el('tabPreview').onclick = () => setMobileView('preview');
+
+// Pager
+el('prevPage').onclick = () => {
+  if (currentPage > 0) {
+    currentPage--;
+    renderPreviewAndStats();
+  }
+};
+el('nextPage').onclick = () => {
+  currentPage++;
+  renderPreviewAndStats();
+};
+
+// Actions
+el('printAll').onclick = () => {
+  buildPrintSheets(false);
+  if (typeof window.print === 'function') window.print();
+};
+
+el('printSingle').onclick = () => {
+  buildPrintSheets(true);
+  if (typeof window.print === 'function') window.print();
+};
+
+el('copyText').onclick = () => {
+  copyStringWithToast(formatPlainTextForCopy(), messages[activeLang].toastCopied);
+};
+
+el('shareSummary').onclick = async () => {
+  const t = messages[activeLang];
+  const { result, feeInfo } = renderPreviewAndStats();
+  // Privacy rule: share summary & canonical tool URL only; NEVER leak personal names/addresses/body.
+  const shareUrl = location.protocol === 'file:'
+    ? 'https://peterkuo.github.io/tw-legal-letter/'
+    : location.origin + location.pathname;
+  const summaryText = formatTemplate(t.toastShareText, {
+    chars: result.charCount,
+    pages: result.totalPages,
+    copies: feeInfo.totalCopies
+  });
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: t.appTitle, text: summaryText, url: shareUrl });
+      return;
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+    }
+  }
+  await copyStringWithToast(`${summaryText}\n${shareUrl}`, t.toastShared);
+};
+
+// Preferences & Help dialog
+el('help').onclick = () => dialog.showModal();
+
+const optFullWidth = el('optFullWidth');
+const optRedGrid = el('optRedGrid');
+optFullWidth.checked = prefs.autoFullWidth;
+optRedGrid.checked = prefs.redGrid;
+
+optFullWidth.onchange = () => {
+  prefs.autoFullWidth = optFullWidth.checked;
+  safeWriteJson(PREFS_KEY, prefs);
+  renderPreviewAndStats();
+};
+
+optRedGrid.onchange = () => {
+  prefs.redGrid = optRedGrid.checked;
+  safeWriteJson(PREFS_KEY, prefs);
+  renderPreviewAndStats();
+};
+
+// Keyboard shortcut: '?' opens Help when not typing in an input/textarea
+document.addEventListener('keydown', event => {
+  if (event.key === '?' && !event.ctrlKey && !event.metaKey && !event.altKey) {
+    const tag = document.activeElement?.tagName;
+    if (tag !== 'INPUT' && tag !== 'TEXTAREA' && !dialog.open) {
+      event.preventDefault();
+      dialog.showModal();
+    }
+  }
+});
+
+// Global error escape hatch
+const showErrorRecovery = () => {
+  const banner = el('errorBanner');
+  if (banner) banner.hidden = false;
+};
+window.addEventListener('error', showErrorRecovery);
+window.addEventListener('unhandledrejection', showErrorRecovery);
+el('resetAppView').onclick = () => {
+  el('errorBanner').hidden = true;
+  currentPage = 0;
+  setMobileView('edit');
+  translate();
+};
+
+translate();
+</script>
+</body>
+</html>
