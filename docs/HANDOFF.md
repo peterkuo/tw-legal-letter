@@ -73,3 +73,11 @@ node .\webapp-kit\tools\publish-app.mjs tw-legal-letter --publish --queue
 
 - 純靜態本機工具，不串接中華郵政網路交寄 API。
 - 待 `2026-12-26 12:30:53 +08:00` 冷卻期結束後，執行上方一鍵補推指令建倉、啟用 Pages 並投遞 `webApps` 佇列。
+
+## GitHub 發布紀錄（GH 發布員）
+- **發布時間**：2026-12-26T08:51:15.585Z
+- **GitHub 儲存庫**：https://github.com/peterkuo/tw-legal-letter（Public，分支 `main`）
+- **Pages 來源**：`main` 根目錄（`/`）
+- **正式網址**：https://peterkuo.github.io/tw-legal-letter/
+- **發布版號**：v001
+- **公關佇列**：已透過 `publish-app.mjs tw-legal-letter --sync --queue` 投遞至 `webApps` 待合批收錄。
