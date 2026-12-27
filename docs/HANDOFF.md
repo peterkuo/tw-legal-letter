@@ -69,6 +69,9 @@ node .\webapp-kit\tools\publish-app.mjs tw-legal-letter --publish --queue
 - **無頭 Edge CDP 端對端檢查**：PASS（桌面 `1280×800` 與手機 `390×844` 雙頁籤全可見控件通過 `elementFromPoint` Hit-Test 與 ≥ 44×44px 觸控檢查、0 水平溢位、載入範例→新增收件人與副本→清空與 Top-Layer Undo→偏好切換→列印 DOM 一式 5 份生成→重整 `localStorage` 還原→`file://offline.html` 運作，0 console/page/HTTP 錯誤）。
 - **實機待測項目**：iPhone Safari / 主畫面加入後直橫向顯示與實際印表機／PDF 列印輸出、Android Chrome 安裝與列印 PDF 實測、Pages 正式上線後 `smoke.mjs --url` 線上驗證。
 
+## Wave 2 修繕紀錄（`v002`）
+- 手機端 `.action-bar` 改為 `position: static`，消除 `sticky bottom: 0` 遮擋 3 顆編輯按鈕之破版（`MOB_OVLP:4/MOB_OCC:3`）；補全域 `[hidden] { display: none !important; }`（R105）、`#toast` 預設 `display: none` 與 `:popover-open` 顯示防護（R154）；「？」頁腳補 `#moreApps` 回主頁連結（R110，沿用既有 `otherApps` 詞彙並同步更新 `tools/verify.mjs`、`tools/history.mjs` 白名單）。
+
 ## 已知限制與下一步
 
 - 純靜態本機工具，不串接中華郵政網路交寄 API。

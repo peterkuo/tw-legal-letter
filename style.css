@@ -27,6 +27,7 @@
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 
 body {
   margin: 0;
@@ -616,7 +617,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
   font-size: 0.92rem;
   max-width: min(92vw, 26rem);
   box-shadow: 0 6px 20px #0003;
-  display: inline-flex;
+  display: none;
   align-items: center;
   gap: 10px;
   pointer-events: none;
@@ -626,6 +627,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 
 #toast:popover-open,
 #toast.show {
+  display: inline-flex;
   opacity: 1;
   pointer-events: auto;
 }
@@ -677,12 +679,10 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
   }
 
   .action-bar {
-    position: sticky;
-    bottom: 0;
+    position: static;
     background: var(--bg);
     padding-block: 8px;
     border-top: 1px solid var(--line);
-    z-index: 2;
   }
 
   .action-bar button:not(.primary-cta) {
